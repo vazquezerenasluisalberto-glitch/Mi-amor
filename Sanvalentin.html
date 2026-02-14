@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amor hermoso 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+background:linear-gradient(135deg,#ff9ec4,#ffc3e6);
+overflow:hidden;
+text-align:center;
+color:#fff;
+}
+
+.pagina{
+display:none;
+padding:40px 20px;
+}
+
+.activa{
+display:block;
+}
+
+.carta{
+background:white;
+color:#ff3f81;
+max-width:420px;
+margin:auto;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+min-height:220px;
+}
+
+h2{
+margin-top:0;
+}
+
+button{
+margin-top:20px;
+padding:12px 22px;
+border:none;
+border-radius:30px;
+background:#ff3f81;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1a66;
+}
+
+#noBtn{
+background:#999;
+}
+
+#final{
+display:none;
+font-size:26px;
+margin-top:20px;
+animation:latido 1s infinite alternate;
+}
+
+.heart{
+position:fixed;
+bottom:-10px;
+animation:subir 5s linear forwards;
+}
+
+.fire{
+position:fixed;
+width:8px;
+height:8px;
+border-radius:50%;
+animation:explota 1s forwards;
+}
+
+@keyframes subir{
+to{transform:translateY(-100vh);opacity:0;}
+}
+
+@keyframes explota{
+to{transform:scale(7);opacity:0;}
+}
+
+@keyframes latido{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<!-- PAGINAS -->
+<div class="pagina activa">
+<div class="carta">
+<h2>💌 Mi amor hermoso 💌</h2>
+<p id="texto1"></p>
+<button onclick="siguiente()">Siguiente ➜</button>
+</div>
+</div>
+
+<div class="pagina">
+<div class="carta">
+<h2>🌸 Nuestra historia 🌸</h2>
+<p id="texto2"></p>
+<button onclick="siguiente()">Siguiente ➜</button>
+</div>
+</div>
+
+<div class="pagina">
+<div class="carta">
+<h2>🧸 Lo que siento 🧸</h2>
+<p id="texto3"></p>
+<button onclick="siguiente()">Siguiente ➜</button>
+</div>
+</div>
+
+<div class="pagina">
+<div class="carta">
+<h2>💖 Mi pregunta 💖</h2>
+<p id="texto4"></p>
+
+<h3>¿Quieres ser mi San Valentín? 💘</h3>
+
+<button onclick="aceptar()">Sí, siempre 💖</button>
+<button id="noBtn" onmouseover="mover()">No 🙈</button>
+
+<div id="final">
+TE AMO INFINITAMENTE 💖  
+<br>— Luis
+</div>
+
+</div>
+</div>
+
+<script>
+let paginaActual=0;
+let paginas=document.querySelectorAll(".pagina");
+
+let textos=[
+"Hoy quiero que leas esto despacio… porque cada palabra viene directo desde mi corazón. 💕 Desde que llegaste a mi vida todo tiene más color, más sentido y más alegría.",
+"Contigo aprendí que el amor no solo se dice… se demuestra en detalles, en abrazos, en miradas que lo dicen todo. 🌷 Tu sonrisa se convirtió en mi lugar favorito.",
+"Me haces sentir paz, emoción y una felicidad que no sabía que podía existir. 🥹✨ Eres mi persona favorita en este mundo y mi pensamiento bonito todos los días.",
+"Por eso hoy quiero preguntarte algo muy importante… algo que sale del fondo de mi alma. 💞"
+];
+
+function escribirTexto(id,texto){
+let i=0;
+let velocidad=30;
+let elemento=document.getElementById(id);
+elemento.innerHTML="";
+function escribir(){
+if(i<texto.length){
+elemento.innerHTML+=texto.charAt(i);
+i++;
+setTimeout(escribir,velocidad);
+}
+}
+escribir();
+}
+
+escribirTexto("texto1",textos[0]);
+
+function siguiente(){
+paginas[paginaActual].classList.remove("activa");
+paginaActual++;
+paginas[paginaActual].classList.add("activa");
+escribirTexto("texto"+(paginaActual+1),textos[paginaActual]);
+}
+
+function aceptar(){
+document.getElementById("musica").play();
+document.getElementById("final").style.display="block";
+
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+
+for(let i=0;i<40;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+f.style.background="hsl("+Math.random()*360+",100%,50%)";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+function mover(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+}
+</script>
+
+</body>
+</html>
